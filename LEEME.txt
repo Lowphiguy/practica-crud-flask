@@ -71,4 +71,8 @@ http://127.0.0.1:5000
 
 8. ESTRUCTURA DEL PROYECTO
 
-app.py: Contiene las rutas y la
+app.py: Contiene las rutas y la logica de la aplicacion.
+db.py: Contiene las funciones para conectar y trabajar con la base de datos.
+templates/: Contiene las plantillas HTML del sistema.
+requirements.txt: Contiene las dependencias necesarias para ejecutar el proyecto.
+LEEME.txt: Contiene las instrucciones de instalacion y ejecucion.
