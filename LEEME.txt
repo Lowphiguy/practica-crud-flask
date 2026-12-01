@@ -1,0 +1,74 @@
+SISTEMA ACADEMICO - CRUD CON FLASK
+
+1. DESCRIPCION
+
+Sistema web desarrollado con Python, Flask y MySQL para administrar carreras y estudiantes mediante operaciones CRUD (crear, listar, editar y eliminar).
+
+2. REQUISITOS
+
+- Python 3 instalado.
+- MySQL instalado y en funcionamiento.
+- Navegador web.
+
+3. INSTALACION
+
+1. Descomprimir la carpeta del proyecto.
+2. Abrir una terminal dentro de la carpeta practica_crud_flask.
+3. Crear el entorno virtual ejecutando:
+
+python -m venv venv
+
+4. Activar el entorno virtual:
+
+venv\Scripts\activate
+
+5. Instalar las dependencias:
+
+pip install -r requirements.txt
+
+4. CONFIGURACION DE LA BASE DE DATOS
+
+1. Abrir phpMyAdmin.
+2. Importar el archivo SQL de la base de datos academico.
+3. Verificar la configuracion de conexion en el archivo db.py.
+
+Datos de conexion:
+Host: localhost
+Puerto: 3307
+Usuario: root
+Contraseña: vacia
+
+5. EJECUCION DEL SISTEMA
+
+Con el entorno virtual activado, ejecutar el siguiente comando:
+
+python app.py
+
+Luego abrir el navegador e ingresar a:
+
+http://127.0.0.1:5000
+
+6. FUNCIONALIDADES
+
+- Registrar, listar, editar y eliminar carreras.
+- Registrar, listar, editar y eliminar estudiantes.
+- Buscar estudiantes por apellido o correo.
+- Filtrar estudiantes por carrera.
+- Mostrar estudiantes mediante paginacion.
+- Consultar los estudiantes inscritos en cada carrera.
+- Validar los datos ingresados en los formularios.
+- Evitar consultas SQL maliciosas mediante consultas parametrizadas.
+- Mostrar una pagina personalizada para errores 404.
+
+7. TECNOLOGIAS UTILIZADAS
+
+- Python
+- Flask
+- MySQL
+- MySQL Connector
+- HTML
+- Bootstrap 5
+
+8. ESTRUCTURA DEL PROYECTO
+
+app.py: Contiene las rutas y la

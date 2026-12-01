@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Lista de Carreras{% endblock %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Lista de Carreras</h2>
+    <a href="{{ url_for('crear_carrera') }}" class="btn btn-success">
+        Nueva Carrera
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estudiantes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for carrera in carreras %}
+                    <tr>
+                        <td>{{ carrera.id }}</td>
+                        <td>{{ carrera.nombre }}</td>
+                        <td>{{ carrera.descripcion or 'Sin descripción' }}</td>
+                        <td>{{ carrera.total_estudiantes }}</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('editar_carrera', id=carrera.id) }}" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <form action="{{ url_for('eliminar_carrera', id=carrera.id) }}" method="POST"
+                                      onsubmit="return confirm('¿Estás seguro de eliminar esta carrera?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No hay carreras registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

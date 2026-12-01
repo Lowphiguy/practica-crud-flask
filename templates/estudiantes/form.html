@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if estudiante %}Editar estudiante{% else %}Nuevo estudiante{% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+<h2 class="mb-4">
+    {% if estudiante %}Editar estudiante{% else %}Registrar estudiante{% endif %}
+</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input
+            type="text"
+            name="nombre"
+            class="form-control"
+            maxlength="80"
+            required
+            value="{{ request.form.get('nombre', estudiante.nombre if estudiante else '') }}"
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input
+            type="text"
+            name="apellido"
+            class="form-control"
+            maxlength="80"
+            required
+            value="{{ request.form.get('apellido', estudiante.apellido if estudiante else '') }}"
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input
+            type="email"
+            name="correo"
+            class="form-control"
+            maxlength="120"
+            required
+            value="{{ request.form.get('correo', estudiante.correo if estudiante else '') }}"
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            <option value="">Seleccione una carrera</option>
+
+            {% for carrera in carreras %}
+                <option value="{{ carrera.id }}"
+                    {% if request.form.get('carrera_id', estudiante.carrera_id if estudiante else '')|string == carrera.id|string %}selected{% endif %}>
+                    {{ carrera.nombre }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar
+    </button>
+
+    <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

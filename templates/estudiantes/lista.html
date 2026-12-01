@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Estudiantes{% endblock %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Lista de estudiantes</h2>
+    <a href="{{ url_for('crear_estudiante') }}" class="btn btn-primary">
+        Nuevo estudiante
+    </a>
+</div>
+
+<form method="GET" action="{{ url_for('listar_estudiantes') }}" class="row g-2 mb-4">
+
+    <div class="col-md-5">
+        <input
+            type="text"
+            name="busqueda"
+            class="form-control"
+            placeholder="Buscar por apellido o correo"
+            value="{{ busqueda }}"
+        >
+    </div>
+
+    <div class="col-md-4">
+        <select name="carrera_id" class="form-select">
+            <option value="">Todas las carreras</option>
+
+            {% for carrera in carreras %}
+                <option value="{{ carrera.id }}"
+                    {% if carrera_id|string == carrera.id|string %}selected{% endif %}>
+                    {{ carrera.nombre }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-success">Buscar</button>
+        <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-secondary">Limpiar</a>
+    </div>
+
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Correo</th>
+                <th>Carrera</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for estudiante in estudiantes %}
+            <tr>
+                <td>{{ estudiante.id }}</td>
+                <td>{{ estudiante.nombre }}</td>
+                <td>{{ estudiante.apellido }}</td>
+                <td>{{ estudiante.correo }}</td>
+                <td>{{ estudiante.carrera }}</td>
+
+                <td>
+                    <a href="{{ url_for('editar_estudiante', id=estudiante.id) }}"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('eliminar_estudiante', id=estudiante.id) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('¿Eliminar este estudiante?')">
+
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Eliminar
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">
+                    No hay estudiantes registrados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% if total_paginas > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+
+        <li class="page-item {% if pagina == 1 %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ url_for('listar_estudiantes', pagina=pagina-1, busqueda=busqueda, carrera_id=carrera_id) }}">
+                Anterior
+            </a>
+        </li>
+
+        {% for numero in range(1, total_paginas + 1) %}
+        <li class="page-item {% if numero == pagina %}active{% endif %}">
+            <a class="page-link"
+               href="{{ url_for('listar_estudiantes', pagina=numero, busqueda=busqueda, carrera_id=carrera_id) }}">
+                {{ numero }}
+            </a>
+        </li>
+        {% endfor %}
+
+        <li class="page-item {% if pagina == total_paginas %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ url_for('listar_estudiantes', pagina=pagina+1, busqueda=busqueda, carrera_id=carrera_id) }}">
+                Siguiente
+            </a>
+        </li>
+
+    </ul>
+</nav>
+{% endif %}
+
+
+{% endblock %}
